@@ -1,0 +1,19 @@
+package com.deliveryops.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@DiscriminatorValue("PICKUP")
+@Getter
+@Setter
+@NoArgsConstructor
+public class PickupTask extends OperationalTask {
+
+    @Column(name = "pickup_location")
+    private String pickupLocation;
+}

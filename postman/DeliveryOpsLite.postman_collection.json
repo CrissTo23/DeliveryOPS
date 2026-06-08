@@ -1,0 +1,663 @@
+﻿{
+    "info":  {
+                 "name":  "DeliveryOps Lite",
+                 "description":  "Complete API collection for DeliveryOps Lite",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:8080/api"
+                     },
+                     {
+                         "key":  "token",
+                         "value":  ""
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "Auth",
+                     "item":  [
+                                  {
+                                      "name":  "Register",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"newuser@email.com\",\n  \"password\": \"password123\",\n  \"firstName\": \"New\",\n  \"lastName\": \"User\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/auth/register"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "var json = pm.response.json();",
+                                                                                    "pm.collectionVariables.set(\u0027token\u0027, json.token);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"admin@deliveryops.com\",\n  \"password\": \"password123\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/auth/login"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Profile",
+                     "item":  [
+                                  {
+                                      "name":  "Get Profile",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/profile"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Profile",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"firstName\": \"Admin\",\n  \"lastName\": \"User\",\n  \"profileImageUrl\": \"https://example.com/photo.jpg\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/profile"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Drivers",
+                     "item":  [
+                                  {
+                                      "name":  "List Drivers",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/drivers"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Driver",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"userId\": 4,\n  \"phone\": \"+39 333 9999999\",\n  \"licenseNumber\": \"DRV-003\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/drivers"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Driver",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"userId\": 3,\n  \"phone\": \"+39 333 1111111\",\n  \"licenseNumber\": \"DRV-001\",\n  \"active\": true\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/drivers/1"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Driver",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/drivers/2"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Vehicles",
+                     "item":  [
+                                  {
+                                      "name":  "List Vehicles",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/vehicles"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Vehicle",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"plateNumber\": \"ZZ999ZZ\",\n  \"model\": \"Mercedes Sprinter\",\n  \"capacityKg\": 1800\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/vehicles"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Vehicle",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"plateNumber\": \"AB123CD\",\n  \"model\": \"Fiat Ducato\",\n  \"capacityKg\": 1200,\n  \"status\": \"AVAILABLE\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/vehicles/1"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Vehicle",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/vehicles/2"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Stores",
+                     "item":  [
+                                  {
+                                      "name":  "List Stores",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/stores"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Store",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Sud Napoli\",\n  \"address\": \"Via Toledo 1\",\n  \"city\": \"Napoli\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/stores"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Store",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Centro Roma\",\n  \"address\": \"Via del Corso 10\",\n  \"city\": \"Roma\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/stores/1"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Store",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/stores/2"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Customers",
+                     "item":  [
+                                  {
+                                      "name":  "List Customers",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/customers"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Customer",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Sara Gialli\",\n  \"email\": \"sara@email.com\",\n  \"phone\": \"+39 340 4444444\",\n  \"address\": \"Via Torino 3\",\n  \"city\": \"Torino\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/customers"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Customer",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Mario Rossi\",\n  \"email\": \"mario@email.com\",\n  \"phone\": \"+39 340 1111111\",\n  \"address\": \"Via Roma 5\",\n  \"city\": \"Roma\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/customers/1"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Customer",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/customers/3"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Deliveries",
+                     "item":  [
+                                  {
+                                      "name":  "List with Filters",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/deliveries?status=IN_PROGRESS\u0026driverId=1\u0026page=0\u0026size=10",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "deliveries"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "status",
+                                                                                    "value":  "IN_PROGRESS"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "driverId",
+                                                                                    "value":  "1"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "page",
+                                                                                    "value":  "0"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "size",
+                                                                                    "value":  "10"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Get Detail",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/deliveries/1"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Delivery",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"customerId\": 1,\n  \"storeId\": 1,\n  \"address\": \"Via Roma 5\",\n  \"city\": \"Roma\",\n  \"scheduledDate\": \"2026-06-10\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/deliveries"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Delivery",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"customerId\": 1,\n  \"storeId\": 1,\n  \"address\": \"Via Roma 10\",\n  \"city\": \"Roma\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/deliveries/1"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Assign Driver and Vehicle",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"driverId\": 1,\n  \"vehicleId\": 2\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/deliveries/3/assign"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Change Status",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"status\": \"COMPLETED\"\n}"
+                                                               },
+                                                      "url":  "{{baseUrl}}/deliveries/1/status"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Delivery",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/deliveries/3"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Dashboard",
+                     "item":  [
+                                  {
+                                      "name":  "Summary",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/dashboard/summary"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Deliveries by Status",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/dashboard/deliveries-by-status"
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Deliveries by Driver",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{baseUrl}}/dashboard/deliveries-by-driver"
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "External",
+                     "item":  [
+                                  {
+                                      "name":  "Geocode",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/external/geocode?address=Via del Corso 10, Roma",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "external",
+                                                                               "geocode"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "address",
+                                                                                    "value":  "Via del Corso 10, Roma"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Weather",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/external/weather?latitude=41.9\u0026longitude=12.5",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "external",
+                                                                               "weather"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "latitude",
+                                                                                    "value":  "41.9"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "longitude",
+                                                                                    "value":  "12.5"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 }
+             ]
+}
